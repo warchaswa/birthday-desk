@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>work desk– abii's pov</title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      background: #111;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    }
+
+    img {
+      width: 100vw;
+      height: 100vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 10;
+    }
+
+    .modal-overlay.show {
+      display: block;
+    }
+
+    .modal-box {
+      background: #1e1e1e;
+      width: 90%;
+      max-width: 800px;
+      height: 80vh;
+      margin: 60px auto;
+      padding: 24px 20px 20px;
+      border-radius: 12px;
+      position: relative;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 12px;
+      top: 8px;
+      font-size: 22px;
+      border: none;
+      background: none;
+      color: #aaa;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: #fff;
+    }
+
+    h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    #modal-content {
+      flex: 1;
+      overflow: hidden;
+      color: #ddd;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    #modal-content iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #222;
+    }
+  </style>
+</head>
+<body>
+  <img src="desk.jpg" alt="My desk POV" usemap="#deskmap">
+
+  <!-- background audio: will start after first click and loop -->
+  <audio id="bgMusic" loop>
+    <source src="goldenhour.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <map name="deskmap">
+    <area shape="circle" coords="809,329,45" href="#" onclick="openModal('nose'); return false;">
+    <area shape="rect" coords="1032,492,1115,620" href="#" onclick="openModal('letters'); return false;">
+    <area shape="circle" coords="459,570,40" href="#" onclick="openModal('phone'); return false;">
+    <area shape="circle" coords="314,570,40" href="#" onclick="openModal('phone'); return false;">
+    <area shape="circle" coords="442,461,45" href="#" onclick="openModal('headphones'); return false;">
+    <area shape="circle" coords="604,295,45" href="#" onclick="openModal('stickman'); return false;">
+    <area shape="circle" coords="495,104,60" href="#" onclick="openModal('globe'); return false;">
+    <area shape="circle" coords="902,34,35" href="#" onclick="openModal('secret'); return false;">
+  </map>
+
+  <div id="modal" class="modal-overlay">
+    <div class="modal-box">
+      <button id="closeBtn" class="modal-close">&times;</button>
+      <h3 id="modal-title"></h3>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('modal');
+    const closeBtn = document.getElementById('closeBtn');
+    const modalTitle = document.getElementById('modal-title');
+    const modalContent = document.getElementById('modal-content');
+
+    function openModal(key) {
+      if (key === 'nose') {
+        modalTitle.textContent = "Boopie Stop";
+        modalContent.textContent =
+          "She couldn't resist wishing you, and why should she? " +
+          "She our little baby pegnuina. Happi Birfday Granpa! " +
+          "I wish you warmiest, kissiest, most yumniest days, just like any others. " +
+          "hehekhekheehehehehhehehehehehehe. I love you, we loaf you.";
+      } else if (key === 'letters') {
+        modalTitle.textContent = "The Letters - Tries";
+        modalContent.innerHTML = `
+          <p style="margin-bottom: 12px;">
+            You probably should not read all of these, only solely for the reason because they contain all the things in the letter you gon receive mi abii. But hehe, they belong to you, they isz yours abii. These are jus some tries which mi made";
+          </p>
+          <iframe src="https://drive.google.com/file/d/1dkX0bcMhIIcSfE4eXm8gmxk4N0sublTK/view?usp=drive_link"></iframe>
+        `;
+      } else if (key === 'phone') {
+        modalTitle.textContent = "The Phone";
+        modalContent.textContent =
+          "We're on a call here. And the only pictures on here are of you and me, or ones by you to me, or me to you.";
+      } else if (key === 'headphones') {
+        modalTitle.textContent = "The Headphones";
+        modalContent.textContent =
+          "Your voice is the only sound i love to listen to all the time. " +
+          "But due to some very bad rules, mi cannot mi most beloved. " +
+          "Here's wut mi listens to instead at times - 1. [https://www.youtube.com/playlist?list=PLMW8XDnhf3qM], " +
+          "and 2. [https://www.youtube.com/watch?v=yKNxeF4KMsY&list=PLBJauOonVNdU&pp=sAgC].";
+      } else if (key === 'stickman') {
+        modalTitle.textContent = "The Stickman and baby groot";
+        modalContent.textContent = "This is ussssss abii! hehe i your baby.";
+      } else if (key === 'globe') {
+        modalTitle.textContent = "The Globe";
+        modalContent.textContent =
+          "The pointer is exactly on Algeria, mi be home soon mi abii.";
+      } else if (key === 'secret') {
+        modalTitle.textContent = "Secret Surprise";
+        modalContent.innerHTML =
+          "A point far distant in time <br>" +
+          "Reaches out to reach to your eyes <br>" +
+          "And it seems as if it finally has this night <br> Carrying my message this moonless-light <br> Only bunch of a handful words <br> A jar full of love <br> Some of everything that my most beloved deserves <br> Biiiiiiiig tsunami of kissies <br> A wave-ful of huggies <br> Most importantly, a heartful of lovies <br> and to this blessing, a void-ful of wishes. <br> Happy Birthday Abii";
+      }
+
+      modal.classList.add('show');
+    }
+
+    function closeModal() {
+      modal.classList.remove('show');
+      // Optional: clear iframe when closing to stop PDF from staying loaded
+      modalContent.innerHTML = "";
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    // EDGE-FRIENDLY: start music after first click anywhere on the page
+    const bgMusic = document.getElementById('bgMusic');
+
+    document.addEventListener('click', function playMusicOnce() {
+      if (bgMusic) {
+        bgMusic.play().catch(() => {
+          // swallow errors silently
+        });
+      }
+      document.removeEventListener('click', playMusicOnce);
+    });
+  </script>
+</body>
+</html>
